@@ -65,6 +65,17 @@ a {
   transition: var(--transition);
 }
 
+.inline-link {
+  color: var(--color-primary-dark);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.inline-link:hover {
+  color: var(--color-primary);
+}
+
 ul {
   list-style: none;
 }
