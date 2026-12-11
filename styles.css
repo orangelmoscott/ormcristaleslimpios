@@ -1136,6 +1136,10 @@ a.service-card:hover .service-link {
 }
 
 @media (max-width: 768px) {
+  .brand {
+    font-size: 1.15rem;
+  }
+
   .nav-links {
     display: none;
   }
