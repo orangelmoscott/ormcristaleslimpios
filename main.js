@@ -81,12 +81,14 @@ document.querySelectorAll('.reviews-carousel').forEach((carousel) => {
   });
 
   function getNearestIndex() {
-    const trackCenter = track.scrollLeft + track.clientWidth / 2;
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    if (maxScroll > 0 && track.scrollLeft >= maxScroll - 4) {
+      return slides.length - 1;
+    }
     let bestIdx = 0;
     let bestDist = Infinity;
     slides.forEach((slide, idx) => {
-      const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
-      const dist = Math.abs(slideCenter - trackCenter);
+      const dist = Math.abs(slide.offsetLeft - track.scrollLeft);
       if (dist < bestDist) {
         bestDist = dist;
         bestIdx = idx;
@@ -110,8 +112,8 @@ document.querySelectorAll('.reviews-carousel').forEach((carousel) => {
     const targetIdx = ((index % total) + total) % total;
     pendingTarget = targetIdx;
     updateMarkers(targetIdx);
-    const targetSlide = slides[targetIdx];
-    const targetLeft = targetSlide.offsetLeft - (track.clientWidth - targetSlide.offsetWidth) / 2;
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    const targetLeft = Math.min(maxScroll, slides[targetIdx].offsetLeft);
     track.scrollTo({
       left: Math.max(0, targetLeft),
       behavior: prefersReducedMotion ? 'auto' : 'smooth'

@@ -1091,14 +1091,14 @@ a.service-card:hover .service-link {
 
 .reviews-carousel {
   position: relative;
-  max-width: 980px;
-  margin: 2.5rem auto 0;
+  max-width: 1120px;
+  margin: 2rem auto 0;
   padding: 0 3.25rem;
 }
 
 .reviews-track {
   display: flex;
-  gap: 1.5rem;
+  gap: 1.25rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
@@ -1118,11 +1118,52 @@ a.service-card:hover .service-link {
 }
 
 .reviews-track > .review-card {
-  flex: 0 0 min(100%, 420px);
-  scroll-snap-align: center;
+  flex: 0 0 calc((100% - 2.5rem) / 3);
+  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  padding: 1.35rem 1.4rem;
+  min-height: 210px;
+}
+
+.reviews-track .stars {
+  font-size: 1.05rem;
+  margin-bottom: 0;
+}
+
+.reviews-track .review-text {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.reviews-track .avatar {
+  width: 40px;
+  height: 40px;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.reviews-track .review-author strong {
+  font-size: 0.92rem;
+}
+
+@media (max-width: 992px) {
+  .reviews-track > .review-card {
+    flex: 0 0 calc((100% - 1.25rem) / 2);
+  }
+}
+
+@media (max-width: 640px) {
+  .reviews-track > .review-card {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+  }
 }
 
 .carousel-controls {
@@ -1168,9 +1209,10 @@ a.service-card:hover .service-link {
 
 .carousel-markers {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.15rem;
   margin-top: 0.75rem;
 }
 
@@ -1188,7 +1230,7 @@ a.service-card:hover .service-link {
 }
 
 .carousel-markers button[aria-current="true"] {
-  width: 36px;
+  width: 34px;
   background-color: var(--color-primary-dark);
 }
 
