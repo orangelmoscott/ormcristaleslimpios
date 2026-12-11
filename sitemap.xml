@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ormlimpiezadecristales.es/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -61,12 +61,32 @@
   </url>
   <url>
     <loc>https://ormlimpiezadecristales.es/limpieza-cristales-domicilios-madrid.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://ormlimpiezadecristales.es/assets/orm-cristales-foto-trabajo-01.webp</image:loc>
-      <image:title>Ventana de vivienda en Madrid limpia por ORM Cristales</image:title>
+      <image:title>Ventana de vivienda en Madrid limpia por ORMLimpiezadeCristales</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ormlimpiezadecristales.es/limpieza-cristales-altura-madrid.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://ormlimpiezadecristales.es/assets/cristaleros-limpieza-altura-edificio-oficinas-madrid.webp</image:loc>
+      <image:title>Cristaleros trabajando en altura en un edificio de Madrid</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ormlimpiezadecristales.es/limpieza-cristales-comunidades-madrid.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://ormlimpiezadecristales.es/assets/orm-cristales-foto-trabajo-03.webp</image:loc>
+      <image:title>Limpieza de cristales para comunidades de propietarios en Madrid</image:title>
     </image:image>
   </url>
 </urlset>
