@@ -53,6 +53,117 @@ elementsToAnimate.forEach(el => {
 });
 
 
+// --- Reviews Carousel ---
+document.querySelectorAll('.reviews-carousel').forEach((carousel) => {
+  const track = carousel.querySelector('.reviews-track');
+  const prevBtn = carousel.querySelector('[data-direction="previous"]');
+  const nextBtn = carousel.querySelector('[data-direction="next"]');
+  const markersNav = carousel.querySelector('.carousel-markers');
+  const statusEl = carousel.querySelector('.carousel-status');
+  if (!track) return;
+
+  const slides = Array.from(track.children);
+  if (slides.length === 0) return;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pendingTarget = null;
+  let settledIndex = 0;
+  let rafId = null;
+  let settleTimer = null;
+
+  const markers = slides.map((slide, index) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', slide.dataset.markerName || `Ir a la reseña ${index + 1}`);
+    btn.addEventListener('click', () => goToSlide(index, true));
+    markersNav?.appendChild(btn);
+    return btn;
+  });
+
+  function getNearestIndex() {
+    const trackCenter = track.scrollLeft + track.clientWidth / 2;
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    slides.forEach((slide, idx) => {
+      const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+      const dist = Math.abs(slideCenter - trackCenter);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = idx;
+      }
+    });
+    return bestIdx;
+  }
+
+  function updateMarkers(activeIdx) {
+    markers.forEach((btn, idx) => {
+      if (idx === activeIdx) {
+        btn.setAttribute('aria-current', 'true');
+      } else {
+        btn.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  function goToSlide(index, announce = false) {
+    const total = slides.length;
+    const targetIdx = ((index % total) + total) % total;
+    pendingTarget = targetIdx;
+    updateMarkers(targetIdx);
+    const targetSlide = slides[targetIdx];
+    const targetLeft = targetSlide.offsetLeft - (track.clientWidth - targetSlide.offsetWidth) / 2;
+    track.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: prefersReducedMotion ? 'auto' : 'smooth'
+    });
+    if (prefersReducedMotion && announce) {
+      onSettle();
+    }
+  }
+
+  function onSettle() {
+    const current = getNearestIndex();
+    pendingTarget = null;
+    updateMarkers(current);
+    if (current !== settledIndex) {
+      settledIndex = current;
+      if (statusEl) {
+        statusEl.textContent = `Reseña ${current + 1} de ${slides.length}`;
+      }
+    }
+  }
+
+  prevBtn?.addEventListener('click', () => {
+    const base = pendingTarget !== null ? pendingTarget : getNearestIndex();
+    goToSlide(base - 1, true);
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    const base = pendingTarget !== null ? pendingTarget : getNearestIndex();
+    goToSlide(base + 1, true);
+  });
+
+  track.addEventListener('scroll', () => {
+    if (pendingTarget === null && rafId === null) {
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        updateMarkers(getNearestIndex());
+      });
+    }
+    if (!('onscrollend' in window)) {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(onSettle, 120);
+    }
+  }, { passive: true });
+
+  if ('onscrollend' in window) {
+    track.addEventListener('scrollend', onSettle);
+  }
+
+  updateMarkers(0);
+});
+
+
 // --- Contact Form Submission ---
 const form = document.getElementById('contact-form');
 const submitBtn = document.getElementById('submit-btn');
